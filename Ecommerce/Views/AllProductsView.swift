@@ -20,7 +20,6 @@ struct AllProductsView: View {
                 }
             }
         }
-//        .padding(.leading,30)
     }
 }
 

@@ -8,11 +8,20 @@
 import SwiftUI
 
 struct FavoritesView: View {
+    @Environment(FavoritesViewModel.self) private var favoritesViewModel
+    
     var body: some View {
         NavigationStack {
-            VStack {
-                Text("Favorites")
+            List(favoritesViewModel.favoriteProducts) {product in
+                NavigationLink{
+                    ProductDetailView(product: product)
+                } label: {
+                    ProductListCardView(product: product)
+                }
+                .navigationLinkIndicatorVisibility(.hidden)
             }
+            .listStyle(.inset)
+            .listRowSeparator(.hidden)
             .navigationTitle("Favorites")
             .navigationBarTitleDisplayMode(.large)
         }
@@ -21,4 +30,5 @@ struct FavoritesView: View {
 
 #Preview {
     FavoritesView()
+        .environment(FavoritesViewModel())
 }

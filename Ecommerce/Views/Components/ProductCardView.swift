@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProductCardView: View {
     var product: Product
+    @Environment(FavoritesViewModel.self) private var favoritesViewModel
     
     var body: some View {
         VStack(alignment: .leading){
@@ -18,9 +19,10 @@ struct ProductCardView: View {
                 .frame(width: 150)
                 .overlay{
                     Button{
-                        
+                        favoritesViewModel.toogleFavorite(product)
                     } label: {
-                        Image(systemName: "heart.fill")
+                        Image(systemName: favoritesViewModel.getLabel(product))
+                            .font(.system(size: 20, weight: .semibold))
                     }
                     .offset(x: 55,y: -55)
                 }
@@ -62,6 +64,7 @@ struct ProductCardView: View {
     let mock = ProductsClient.fetchProducts()[0]
 
     ProductCardView(product: mock)
+        .environment(FavoritesViewModel())
 
     
 }

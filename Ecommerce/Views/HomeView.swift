@@ -20,10 +20,7 @@ struct HomeView: View {
                     .frame(height: 200)
                     .clipped()
                 
-                
                 ProductsGridRowView(title: "Featured", products: viewModel.featuredProducts)
-                
-                
                 
                 ProductsGridRowView(title: "Highly Rated", products: viewModel.highRatedProducts)
                 
