@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ProductCardView: View {
+struct HomeViewProduct: View {
     var product: Product
     @Environment(FavoritesViewModel.self) private var favoritesViewModel
     
@@ -16,7 +16,7 @@ struct ProductCardView: View {
             Image(product.image)
                 .resizable()
                 .aspectRatio(1,contentMode: .fill)
-                .frame(width: 150)
+                .frame(width: 150, height: 150)
                 .overlay{
                     Button{
                         favoritesViewModel.toogleFavorite(product)
@@ -63,7 +63,7 @@ struct ProductCardView: View {
 #Preview {
     let mock = ProductsClient.fetchProducts()[0]
 
-    ProductCardView(product: mock)
+    HomeViewProduct(product: mock)
         .environment(FavoritesViewModel())
 
     

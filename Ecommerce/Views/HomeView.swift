@@ -9,6 +9,7 @@ import SwiftUI
 
 struct HomeView: View {
     @State var viewModel = ProductsViewModel()
+    @Environment(CartViewModel.self) var cartViewModel
     
     var body: some View {
         NavigationStack{
@@ -20,15 +21,15 @@ struct HomeView: View {
                     .frame(height: 200)
                     .clipped()
                 
-                ProductsGridRowView(title: "Featured", products: viewModel.featuredProducts)
+                HomeViewProductHList(title: "Featured", products: viewModel.featuredProducts)
                 
-                ProductsGridRowView(title: "Highly Rated", products: viewModel.highRatedProducts)
+                HomeViewProductHList(title: "Highly Rated", products: viewModel.highRatedProducts)
                 
                 NavigationLink {
                     AllProductsView(products: viewModel.products)
                 } label: {
                     Text("See Full Category")
-                        .modifier(ButtonModifer())
+                        .modifier(PrimaryButtonModifier())
                 }
                 .padding(.top)
                 
@@ -38,7 +39,13 @@ struct HomeView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar{
                 ToolbarItem{
-                    Image(systemName: "cart.fill")
+                    NavigationLink{
+                        CartView()
+                    } label:{
+                        Image(systemName: "cart.fill")
+                            .blueBadge(count: cartViewModel.quantityNumber)
+                            
+                    }
                 }
             }
             
@@ -48,4 +55,6 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
+        .environment(FavoritesViewModel())
+        .environment(CartViewModel())
 }

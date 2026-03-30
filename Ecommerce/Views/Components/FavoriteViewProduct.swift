@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ProductListCardView: View {
+struct FavoriteViewProduct: View {
     var product: Product
     @Environment(FavoritesViewModel.self) private var favoritesViewModel
     
@@ -16,7 +16,7 @@ struct ProductListCardView: View {
             Image(product.image)
                 .resizable()
                 .aspectRatio(1,contentMode: .fill)
-                .frame(height: 150)
+                .frame(width: 150, height: 150)
             
             VStack(alignment: .leading, spacing: 15){
                 Text(product.title)
@@ -56,12 +56,12 @@ struct ProductListCardView: View {
             
             
         }
+        .frame(height: 150)
         .clipShape(RoundedRectangle(cornerRadius: 10))
         .overlay(
             RoundedRectangle(cornerRadius: 10)
                 .stroke(.shadowGray, lineWidth: 1)
         )
-        .frame(height: 150)
         
     }
 }
@@ -69,7 +69,7 @@ struct ProductListCardView: View {
 #Preview {
     let mock = ProductsClient.fetchProducts()[0]
 
-    ProductListCardView(product: mock)
+    FavoriteViewProduct(product: mock)
         .environment(FavoritesViewModel())
 
     

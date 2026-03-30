@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ProductDetailView: View {
+    @Environment(CartViewModel.self) var cartViewModel
+    @State private var showAlert: Bool = false
     var product: Product
     
     var body: some View {
@@ -18,8 +20,6 @@ struct ProductDetailView: View {
                     .aspectRatio(contentMode: .fill)
                     .frame(height: 300)
                     .clipped()
-                    
-                
                 
                 Text(product.title)
                     .font(.headline)
@@ -29,14 +29,17 @@ struct ProductDetailView: View {
                     .padding(.horizontal)
                 
                 
-                
                 Button {
-                    
+                    cartViewModel.addQuantity(product)
+                    showAlert = true
                 } label: {
                     Text("Add to Cart")
-                        .modifier(ButtonModifer())
+                        .modifier(PrimaryButtonModifier())
                 }
                 .padding(.top)
+                
+            }
+            .alert("Added to Cart", isPresented: $showAlert){
                 
             }
             
@@ -47,4 +50,5 @@ struct ProductDetailView: View {
 #Preview {
     let mock = ProductsClient.fetchProducts()[0]
     ProductDetailView(product: mock)
+        .environment(CartViewModel())
 }

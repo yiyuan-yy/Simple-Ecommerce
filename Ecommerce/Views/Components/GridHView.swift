@@ -7,17 +7,14 @@
 import SwiftUI
 
 
-struct GridColumnsView<Content: View>: View {
-    let columns: [GridItem] = [
-        GridItem(.flexible()),
-        GridItem(.flexible())
-    ]
+struct GridHView<Content: View>: View {
+    let rows: [GridItem] = [GridItem(.flexible())]
     
     @ViewBuilder var content: ()->Content
     
     var body: some View{
-        ScrollView(.vertical) {
-            LazyVGrid(columns: columns, spacing: 10){
+        ScrollView(.horizontal) {
+            LazyHGrid(rows: rows){
                 content()
             }
         }

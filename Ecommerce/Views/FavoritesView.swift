@@ -16,7 +16,7 @@ struct FavoritesView: View {
                 NavigationLink{
                     ProductDetailView(product: product)
                 } label: {
-                    ProductListCardView(product: product)
+                    FavoriteViewProduct(product: product)
                 }
                 .navigationLinkIndicatorVisibility(.hidden)
             }

@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-struct ProductsGridRowView: View {
+struct HomeViewProductHList: View {
     var title: String = ""
     var products: [Product]
     
@@ -20,18 +20,17 @@ struct ProductsGridRowView: View {
             NavigationLink("View All") {
                 AllProductsView(products: products)
             }
-        
         }
         .padding(.horizontal,10)
         .padding(.top, 10)
         
-            
-        GridRowView{
+        
+        GridHView{
             ForEach(products){product in
                 NavigationLink{
                     ProductDetailView(product: product)
                 } label: {
-                    ProductCardView(product: product)
+                    HomeViewProduct(product: product)
                 }
             }
         }
@@ -42,5 +41,5 @@ struct ProductsGridRowView: View {
 }
 
 #Preview {
-    ProductsGridRowView(products: ProductsClient.fetchProducts())
+    HomeViewProductHList(products: ProductsClient.fetchProducts())
 }

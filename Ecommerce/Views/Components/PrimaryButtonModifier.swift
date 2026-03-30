@@ -7,13 +7,16 @@
 
 import SwiftUI
 
-struct ButtonModifer: ViewModifier{
+struct PrimaryButtonModifier: ViewModifier{
+    var  colour: Color = .blue
+    
     func body(content: Content) -> some View {
         content
             .foregroundStyle(.white)
+            .font(.system(size: 18, weight: .bold))
             .padding()
             .frame(maxWidth: .infinity)
-            .background(.blue)
+            .background(colour)
             .background(in: RoundedRectangle(cornerRadius: 15))
             .padding(.horizontal)
     }

@@ -11,12 +11,12 @@ struct AllProductsView: View {
     var products: [Product]
     
     var body: some View {
-        GridColumnsView{
+        GridVView{
             ForEach(products){product in
                 NavigationLink{
                     ProductDetailView(product: product)
                 } label: {
-                    ProductCardView(product: product)
+                    HomeViewProduct(product: product)
                 }
             }
         }
