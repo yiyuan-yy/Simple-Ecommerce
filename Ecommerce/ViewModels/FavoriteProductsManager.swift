@@ -8,7 +8,7 @@ import Foundation
 import SwiftUI
 
 @Observable
-class FavoritesViewModel {
+class FavoriteProductsManager {
     var favoriteProducts: [Product] = []
     
     func toogleFavorite(_ product: Product){

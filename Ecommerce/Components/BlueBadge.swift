@@ -7,20 +7,23 @@
 
 import SwiftUI
 
-extension View {
-    func blueBadge(count: Int?, color: Color = .blue) -> some View {
+extension Image {
+    
+    func blueBadge(count: Int?, color: Color = .blue.opacity(1)) -> some View {
         ZStack(alignment: .topTrailing) {
             self
             
             if let count = count {
                 Text("\(count)")
-                    .font(.caption)
+                    .font(.system(size: 10))
                     .foregroundColor(.white)
-                    .padding(6)
+                    .padding(2)
                     .background(color)
-                    .clipShape(Circle())
-                    .offset(x: 7, y: -8)
+                    .background(in: Circle())
+                    .offset(x: 4, y: -7)
             }
         }
     }
 }
+
+

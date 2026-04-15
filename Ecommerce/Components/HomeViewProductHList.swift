@@ -22,15 +22,15 @@ struct HomeViewProductHList: View {
             }
         }
         .padding(.horizontal,10)
-        .padding(.top, 10)
+        .padding(.top, 15)
         
         
-        GridHView{
+        ScrollHView{
             ForEach(products){product in
                 NavigationLink{
                     ProductDetailView(product: product)
                 } label: {
-                    HomeViewProduct(product: product)
+                    ProductCard(product: product)
                 }
             }
         }

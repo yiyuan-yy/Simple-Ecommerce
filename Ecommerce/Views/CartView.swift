@@ -8,12 +8,12 @@
 import SwiftUI
 
 struct CartView: View {
-    @Environment(CartViewModel.self) var cartViewModel
+    @Environment(CartManager.self) var cartManager
     
     var body: some View {
         NavigationStack {
             VStack {
-                List(Array(cartViewModel.cartProducts.keys), id: \.self) {product in
+                List(Array(cartManager.cartProducts.keys), id: \.self) {product in
                     NavigationLink{
                         ProductDetailView(product: product)
                     } label: {
@@ -27,12 +27,13 @@ struct CartView: View {
                 
                 VStack{
                     HStack{
-                        Text("Total: \(cartViewModel.quantityNumber ?? 0) Items")
+                        Text("Total: \(cartManager.quantityNumber ?? 0) Items")
                             .font(.system(size: 18, weight: .semibold))
                         Spacer()
-                        Text(String(cartViewModel.sumedPrice.formatted(.currency(code: "usd"))))
+                        Text(String(cartManager.sumedPrice.formatted(.currency(code: "usd"))))
                             .font(.system(size: 18, weight: .bold))
                     }
+                    .foregroundStyle(.primary)
                     .padding()
                     
                 
@@ -46,7 +47,7 @@ struct CartView: View {
                                 .symbolRenderingMode(.palette)
                             Text("Pay ")
                         }
-                        .modifier(PrimaryButtonModifier(colour: .black))
+                        .modifier(PrimaryButtonStyle(colour: .primaryDark))
                        
                     }
                     
@@ -65,5 +66,5 @@ struct CartView: View {
 
 #Preview {
     CartView()
-        .environment(CartViewModel())
+        .environment(CartManager())
 }

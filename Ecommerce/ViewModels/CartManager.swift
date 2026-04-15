@@ -8,7 +8,7 @@ import Foundation
 import SwiftUI
 
 @Observable
-class CartViewModel {
+class CartManager {
     var cartProducts: [Product: Int] = [
         ProductsClient.fetchProducts()[0]: 1,
         ProductsClient.fetchProducts()[1]: 2,
@@ -22,7 +22,6 @@ class CartViewModel {
     var quantityNumber: Int? {
        let count =  cartProducts.values.reduce(0,+)
        return (count > 0) ? count : nil
-        
     }
     
     var sumedPrice: Double {

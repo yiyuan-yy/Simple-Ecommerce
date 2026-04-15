@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct CartViewProduct: View {
-    @Environment(CartViewModel.self) private var cartViewModel
+    @Environment(CartManager.self) private var cartManager
     let product: Product
     
     var body: some View {
@@ -21,20 +21,20 @@ struct CartViewProduct: View {
             
             VStack(alignment: .leading, spacing: 7){
                 Text(product.title)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                     .font(.system(size: 19, weight: .semibold))
            
                 Text(product.displayPrice)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.primary)
                     .font(.system(size: 18))
        
-                Text("Quantity \(cartViewModel.getQuantity(product))")
+                Text("Quantity \(cartManager.getQuantity(product))")
                     .font(.system(size: 18, weight: .semibold))
 
                 HStack(alignment: .center) {
                     Button("", systemImage: "minus") {
-                        cartViewModel.minusQuantity(product)
+                        cartManager.minusQuantity(product)
                     }
                     
                     
@@ -43,7 +43,7 @@ struct CartViewProduct: View {
                         
                     
                     Button("", systemImage: "plus") {
-                        cartViewModel.addQuantity(product)
+                        cartManager.addQuantity(product)
                     }
                 }
                 .buttonStyle(.borderless)
@@ -72,7 +72,7 @@ struct CartViewProduct: View {
     let mock = ProductsClient.fetchProducts()[0]
 
     CartViewProduct(product: mock)
-        .environment(CartViewModel())
+        .environment(CartManager())
 
     
 }

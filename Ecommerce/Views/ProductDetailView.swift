@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ProductDetailView: View {
-    @Environment(CartViewModel.self) var cartViewModel
+    @Environment(CartManager.self) var cartManager
     @State private var showAlert: Bool = false
     var product: Product
     
@@ -16,25 +16,25 @@ struct ProductDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
                 Image(product.image)
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(height: 300)
-                    .clipped()
-                
-                Text(product.title)
-                    .font(.headline)
-                    .padding(.horizontal)
-                
-                Text(product.description)
-                    .padding(.horizontal)
+                    .bannerImageStyle(height: 300)
+                    
+                    
+                Group{
+                    Text(product.title)
+                        .font(.headline)
+                        
+                    Text(product.description)
+                       
+                }
+                .padding(.horizontal)
                 
                 
                 Button {
-                    cartViewModel.addQuantity(product)
+                    cartManager.addQuantity(product)
                     showAlert = true
                 } label: {
                     Text("Add to Cart")
-                        .modifier(PrimaryButtonModifier())
+                        .modifier(PrimaryButtonStyle())
                 }
                 .padding(.top)
                 
@@ -50,5 +50,5 @@ struct ProductDetailView: View {
 #Preview {
     let mock = ProductsClient.fetchProducts()[0]
     ProductDetailView(product: mock)
-        .environment(CartViewModel())
+        .environment(CartManager())
 }

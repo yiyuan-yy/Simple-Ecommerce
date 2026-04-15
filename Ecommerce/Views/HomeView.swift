@@ -9,17 +9,15 @@ import SwiftUI
 
 struct HomeView: View {
     @State var viewModel = ProductsViewModel()
-    @Environment(CartViewModel.self) var cartViewModel
+    @Environment(CartManager.self) var cartManager
     
     var body: some View {
         NavigationStack{
             ScrollView(.vertical){
                 // The banner
                 Image("banner")
-                    .resizable()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(height: 200)
-                    .clipped()
+                    .bannerImageStyle()
+                    .padding(.bottom,5)
                 
                 HomeViewProductHList(title: "Featured", products: viewModel.featuredProducts)
                 
@@ -29,7 +27,7 @@ struct HomeView: View {
                     AllProductsView(products: viewModel.products)
                 } label: {
                     Text("See Full Category")
-                        .modifier(PrimaryButtonModifier())
+                        .modifier(PrimaryButtonStyle())
                 }
                 .padding(.top)
                 
@@ -43,8 +41,7 @@ struct HomeView: View {
                         CartView()
                     } label:{
                         Image(systemName: "cart.fill")
-                            .blueBadge(count: cartViewModel.quantityNumber)
-                            
+                            .blueBadge(count: cartManager.quantityNumber)
                     }
                 }
             }
@@ -55,6 +52,6 @@ struct HomeView: View {
 
 #Preview {
     HomeView()
-        .environment(FavoritesViewModel())
-        .environment(CartViewModel())
+        .environment(FavoriteProductsManager())
+        .environment(CartManager())
 }

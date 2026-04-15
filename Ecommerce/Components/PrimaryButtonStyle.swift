@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-struct PrimaryButtonModifier: ViewModifier{
+struct PrimaryButtonStyle: ViewModifier{
+
     var  colour: Color = .blue
     
     func body(content: Content) -> some View {

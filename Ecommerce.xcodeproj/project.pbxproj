@@ -26,6 +26,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		697E2B282F95B901006ED87C /* Components */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Components; sourceTree = "<group>"; };
 		69E76D122F7655A8002E9990 /* Views */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = Views; sourceTree = "<group>"; };
 		69E76D4F2F7771E8002E9990 /* ViewModels */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = ViewModels; sourceTree = "<group>"; };
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -63,6 +64,7 @@
 				20EEEAE82BF7881A004F9A5C /* Models */,
 				20EEEAE92BF7883F004F9A5C /* Client */,
 				69E76D4F2F7771E8002E9990 /* ViewModels */,
+				697E2B282F95B901006ED87C /* Components */,
 				69E76D122F7655A8002E9990 /* Views */,
 				20EEEAD42BF7870F004F9A5C /* EcommerceApp.swift */,
 				20EEEAD82BF78711004F9A5C /* Assets.xcassets */,
@@ -112,6 +114,7 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
+				697E2B282F95B901006ED87C /* Components */,
 				69E76D122F7655A8002E9990 /* Views */,
 				69E76D4F2F7771E8002E9990 /* ViewModels */,
 			);

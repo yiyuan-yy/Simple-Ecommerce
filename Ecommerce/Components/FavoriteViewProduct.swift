@@ -9,7 +9,7 @@ import SwiftUI
 
 struct FavoriteViewProduct: View {
     var product: Product
-    @Environment(FavoritesViewModel.self) private var favoritesViewModel
+    @Environment(FavoriteProductsManager.self) private var favoritesManager
     
     var body: some View {
         HStack(alignment: .center){
@@ -20,12 +20,12 @@ struct FavoriteViewProduct: View {
             
             VStack(alignment: .leading, spacing: 15){
                 Text(product.title)
-                    .foregroundStyle(.black)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                     .font(.system(size: 19, weight: .semibold))
                 HStack {
                     Text(product.displayPrice)
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.primary)
                         .font(.system(size: 18))
                     
                     Spacer()
@@ -35,7 +35,7 @@ struct FavoriteViewProduct: View {
                         .foregroundStyle(.yellow)
                     Text(product.displayRating)
                         .font(.system(size: 18))
-                        .foregroundStyle(.black)
+                        .foregroundStyle(.primary)
                 }
                 
                 Text(product.description)
@@ -46,9 +46,9 @@ struct FavoriteViewProduct: View {
             .padding()
             
             Button{
-                favoritesViewModel.toogleFavorite(product)
+                favoritesManager.toogleFavorite(product)
             } label: {
-                Image(systemName: favoritesViewModel.getLabel(product))
+                Image(systemName: favoritesManager.getLabel(product))
                     .font(.system(size: 20, weight: .semibold))
                     .foregroundStyle(.blue)
             }
@@ -70,7 +70,7 @@ struct FavoriteViewProduct: View {
     let mock = ProductsClient.fetchProducts()[0]
 
     FavoriteViewProduct(product: mock)
-        .environment(FavoritesViewModel())
+        .environment(FavoriteProductsManager())
 
     
 }

@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-struct HomeViewProduct: View {
+struct ProductCard: View {
     var product: Product
-    @Environment(FavoritesViewModel.self) private var favoritesViewModel
+    @Environment(FavoriteProductsManager.self) private var favoritesManager
     
     var body: some View {
         VStack(alignment: .leading){
@@ -17,24 +17,24 @@ struct HomeViewProduct: View {
                 .resizable()
                 .aspectRatio(1,contentMode: .fill)
                 .frame(width: 150, height: 150)
-                .overlay{
+                .overlay(alignment: .topTrailing){
                     Button{
-                        favoritesViewModel.toogleFavorite(product)
+                        favoritesManager.toogleFavorite(product)
                     } label: {
-                        Image(systemName: favoritesViewModel.getLabel(product))
+                        Image(systemName: favoritesManager.getLabel(product))
                             .font(.system(size: 20, weight: .semibold))
                     }
-                    .offset(x: 55,y: -55)
+                    .padding(5)
                 }
             
             Text(product.title)
-                .foregroundStyle(.black)
+                .foregroundStyle(.primaryDark)
                 .lineLimit(1)
                 .font(.system(size: 19, weight: .semibold))
                 .padding(.horizontal)
             
             Text(product.displayPrice)
-                .foregroundStyle(.black)
+                .foregroundStyle(.primaryDark)
                 .font(.system(size: 18))
                 .padding(.horizontal)
                 .padding(.vertical,1)
@@ -63,8 +63,8 @@ struct HomeViewProduct: View {
 #Preview {
     let mock = ProductsClient.fetchProducts()[0]
 
-    HomeViewProduct(product: mock)
-        .environment(FavoritesViewModel())
+    ProductCard(product: mock)
+        .environment(FavoriteProductsManager())
 
     
 }
