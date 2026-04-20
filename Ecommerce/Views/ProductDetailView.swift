@@ -40,7 +40,8 @@ struct ProductDetailView: View {
                 
             }
             .alert("Added to Cart", isPresented: $showAlert){
-                
+            } message: {
+                Text("You have added \(product.title) to your cart.")
             }
             
         }

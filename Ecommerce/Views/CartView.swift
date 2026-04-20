@@ -27,7 +27,7 @@ struct CartView: View {
                 
                 VStack{
                     HStack{
-                        Text("Total: \(cartManager.quantityNumber ?? 0) Items")
+                        Text("Total: \(cartManager.sumedNumber ?? 0) Items")
                             .font(.system(size: 18, weight: .semibold))
                         Spacer()
                         Text(String(cartManager.sumedPrice.formatted(.currency(code: "usd"))))

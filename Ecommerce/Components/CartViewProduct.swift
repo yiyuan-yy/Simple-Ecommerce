@@ -24,37 +24,19 @@ struct CartViewProduct: View {
                     .foregroundStyle(.primary)
                     .lineLimit(1)
                     .font(.system(size: 19, weight: .semibold))
+                    .padding(.bottom,1)
            
                 Text(product.displayPrice)
                     .foregroundStyle(.primary)
                     .font(.system(size: 18))
-       
-                Text("Quantity \(cartManager.getQuantity(product))")
-                    .font(.system(size: 18, weight: .semibold))
-
-                HStack(alignment: .center) {
-                    Button("", systemImage: "minus") {
-                        cartManager.minusQuantity(product)
-                    }
-                    
-                    
-                    Text("|")
-                        .foregroundStyle(.shadowGray)
-                        
-                    
-                    Button("", systemImage: "plus") {
-                        cartManager.addQuantity(product)
-                    }
+                
+                Stepper("Quantity \(cartManager.getQuantity(product))") {
+                    cartManager.addQuantity(product)
+                } onDecrement: {
+                    cartManager.minusQuantity(product)
                 }
-                .buttonStyle(.borderless)
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(.appleLightGray)
-                .clipShape(RoundedRectangle(cornerRadius: 5))
-                .padding(.top,3)
            
             }
-            .padding()
             
             Spacer()
             

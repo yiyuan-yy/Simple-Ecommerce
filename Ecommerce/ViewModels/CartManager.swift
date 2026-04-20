@@ -17,9 +17,7 @@ class CartManager {
         ProductsClient.fetchProducts()[4]: 5,
     ]
     
-    
-    
-    var quantityNumber: Int? {
+    var sumedNumber: Int? {
        let count =  cartProducts.values.reduce(0,+)
        return (count > 0) ? count : nil
     }

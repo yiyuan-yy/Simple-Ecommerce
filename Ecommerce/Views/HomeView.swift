@@ -41,7 +41,7 @@ struct HomeView: View {
                         CartView()
                     } label:{
                         Image(systemName: "cart.fill")
-                            .blueBadge(count: cartManager.quantityNumber)
+                            .blueBadge(count: cartManager.sumedNumber)
                     }
                 }
             }
