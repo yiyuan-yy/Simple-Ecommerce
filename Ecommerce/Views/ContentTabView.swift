@@ -9,27 +9,36 @@ import SwiftUI
 struct ContentTabView: View {
     @State var favoriteManager = FavoriteProductsManager()
     @State var cartManager = CartManager()
+    @State var tabManager = TabManager()
     
     var body: some View {
-        TabView {
-            Tab("Home", systemImage: "house.fill") {
-                HomeView()
-                    .environment(favoriteManager)
-                    .environment(cartManager)
-            }
+        TabView(selection: $tabManager.selectedTab) {
             
-            Tab("Cart", systemImage: "cart.fill") {
-                CartView()
-                    .environment(cartManager)
-                
-            }
-            Tab("Favorites", systemImage: "heart.fill") {
-                FavoritesView()
-                    .environment(favoriteManager)
-                    .environment(cartManager)
-            }
+            HomeView()
+                .tabItem {
+                    Image(systemName: "house.fill")
+                    Text("Home")
+                }
+                .tag(0)
+            
+            CartView()
+                .tabItem {
+                    Image(systemName: "cart.fill")
+                    Text("Home")
+                }
+                .tag(1)
+            
+            FavoritesView()
+                .tabItem {
+                    Image(systemName: "heart.fill")
+                    Text("Home")
+                }
+                .tag(2)
             
         }
+        .environment(favoriteManager)
+        .environment(cartManager)
+        .environment(tabManager)
     }
 }
 

@@ -11,10 +11,10 @@ import SwiftUI
 class CartManager {
     var cartProducts: [Product: Int] = [
         ProductsClient.fetchProducts()[0]: 1,
-        ProductsClient.fetchProducts()[1]: 2,
-        ProductsClient.fetchProducts()[2]: 3,
-        ProductsClient.fetchProducts()[3]: 4,
-        ProductsClient.fetchProducts()[4]: 5,
+        ProductsClient.fetchProducts()[1]: 2
+//        ProductsClient.fetchProducts()[2]: 3,
+//        ProductsClient.fetchProducts()[3]: 4,
+//        ProductsClient.fetchProducts()[4]: 5,
     ]
     
     var sumedNumber: Int? {
@@ -23,9 +23,7 @@ class CartManager {
     }
     
     var sumedPrice: Double {
-        Double(cartProducts.reduce(0) { partialResult, product in
-            partialResult + product.key.price*product.value
-        })
+        Double(cartProducts.reduce(0) {$0 + $1.key.price * $1.value})
     }
     
     func addQuantity(_ product: Product) {

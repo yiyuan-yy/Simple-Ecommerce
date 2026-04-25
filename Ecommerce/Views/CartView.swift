@@ -21,11 +21,14 @@ struct CartView: View {
                     }
                     .navigationLinkIndicatorVisibility(.hidden)
                 }
-                .listStyle(.inset)
                 .listRowSeparator(.hidden)
+                .listStyle(.inset)
+                
                 
                 
                 VStack{
+                    Divider()
+                    
                     HStack{
                         Text("Total: \(cartManager.sumedNumber ?? 0) Items")
                             .font(.system(size: 18, weight: .semibold))
@@ -35,8 +38,6 @@ struct CartView: View {
                     }
                     .foregroundStyle(.primary)
                     .padding()
-                    
-                
                     
                     Button {
                         

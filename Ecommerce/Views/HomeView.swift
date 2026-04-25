@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @State var viewModel = ProductsViewModel()
     @Environment(CartManager.self) var cartManager
+    @Environment(TabManager.self) var tabManager
     
     var body: some View {
         NavigationStack{
@@ -31,18 +32,18 @@ struct HomeView: View {
                 }
                 .padding(.top)
                 
-                
             }
             .navigationTitle("Ecommerce App")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar{
                 ToolbarItem{
-                    NavigationLink{
-                        CartView()
+                    Button{
+                        tabManager.toCartTab()
                     } label:{
                         Image(systemName: "cart.fill")
                             .blueBadge(count: cartManager.sumedNumber)
                     }
+                    
                 }
             }
             
